@@ -428,6 +428,19 @@ figure{margin:0}
 .pain .ico{color:var(--green);display:block;width:56px;height:96px}.pain .ico svg{width:100%;height:100%}
 @media (max-width:1100px){.pains.three{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.pains.three{grid-template-columns:1fr}.pain .ico{width:44px;height:76px}}
+.strip{display:grid;gap:10px;margin-top:28px}
+.strip-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:end}
+.strip-row figure{margin:0;display:grid;gap:8px;justify-items:center;text-align:center}
+.strip-row img{width:100%;height:180px;object-fit:contain}
+.strip-row figcaption{font-size:13px;color:var(--ink-2);line-height:1.2}
+.strip-note{margin:6px 0 0;font-size:15px;color:var(--ink-2);max-width:60ch}
+.sketch img{aspect-ratio:1.79;object-fit:contain}
+.quote{margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--rule);max-width:760px}
+.quote p{margin:0;font-family:var(--serif);font-style:var(--serif-style);color:var(--green);font-size:clamp(24px,2.6vw,36px);line-height:1.15}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:10.5px;letter-spacing:.12em;line-height:1.5}
+.say.lead{margin-bottom:20px;max-width:60ch}
+.mat-img.wide img{max-height:none;width:100%}
+@media (max-width:900px){.strip-row{grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.strip-row figure{scroll-snap-align:start}.strip-row img{height:140px}}
 </style>
 </head>
 <body>
@@ -472,12 +485,14 @@ figure{margin:0}
 <script>
 const A='assets/';
 const PROJECTS=[
+ {id:'nitya',name:'Nitya',cut:'c-nitya',thumb:'nt-reveal',course:'Design Studio 5',term:'Fall 2026',cat:'Medical device',short:'A dose-counting inhaler for rural India that reads as wellness, not illness.',blurb:'A reusable inhaler with a built-in dose counter, shaped like the earthenware on the kitchen shelf so it reads as wellness, not illness.',line:'Wellness, not illness',lede:'A dose-counting inhaler for rural India that reads as wellness, not illness.'},
  {id:'j-walker',name:'J-Walker',cut:'c-jwalker',thumb:'jw-door',course:'Design Studio 4',term:'Spring 2026',cat:'Mobility aid',short:'A crutch that uses your weight instead of fighting it.',blurb:'A crutch shaped like a running blade. The carbon fiber curve flexes with every step, so your arms just steer.',line:'Your own weight, used instead of fought',lede:'A crutch that turns the drop in your stride into the push for the next one, using your own weight instead of fighting it.'},
  {id:'mednest',name:'MedNest',cut:'c-mednest',thumb:'mn-hero',course:'Design Studio 4',term:'Spring 2026',cat:'Home health',short:'A wall-mounted medication hub that hides in plain sight.',blurb:'Most home health devices track. Few remind. A wall-mounted hub for vitals and medication that feels like part of your home, not a hospital.',line:'Hides in plain sight on the wall',lede:'A wall-mounted smart medical device that helps elderly users manage their daily medication independently, giving families peace of mind.'},
  {id:'hexachop',name:'HexaChop',cut:'c-hexachop',thumb:'hx-render',course:'Design Studio 3',term:'Fall 2025',cat:'Kitchen',short:'A shared chopping station for roommates.',blurb:'A modular cutting system. Two hexagonal boards fixed together, with a caddy that works around them, so two people can cook side by side.',line:'Most kitchen tools are solo tools',lede:'A shared chopping station that turns cooking into a way for roommates to unwind together.'},
  {id:'sonic-snap',name:'Sonic Snap',cut:'c-sonicsnap',thumb:'ss-render-5',course:'Process Drawing & Digital Presentation',term:'Fall 2024',cat:'Audio',short:'A speaker that snaps onto your friend\'s.',blurb:'Put two side by side and they snap together magnetically. Whichever one is on takes control, and each has its own stem controls.',line:'Snaps together, plays as one',lede:'A Bluetooth speaker that links magnetically with other units. The one that is on leads, the others play along.'},
 ];
 const EXTRA=[{id:'explorations',name:'Kickback',thumb:'kb-sit',cat:'Furniture',course:'Designing Chairs',term:'Fall 2025'},{id:'explorations',name:'Vitra Lighting',thumb:'vl-lucetta-2',cat:'Lighting',course:'Client project',term:'2025'}];
+const P=id=>PROJECTS.find(x=>x.id===id);
 const img=(n,alt='',cls='')=>`<img src="${A}${n}.webp" alt="${alt}" loading="lazy" decoding="async"${cls?` class="${cls}"`:''}>`;
 const fig=(n,cap)=>`<figure class="frame">${img(n,cap)}<figcaption><span class="mono">${cap}</span></figcaption></figure>`;
 const esc=s=>s;
@@ -547,7 +562,7 @@ const props=(list)=>`<div class="props">${list.map(([part,mat,why])=>`<div><span
 const sources=(list)=>`<section class="sources"><span class="mono">Sources</span><ol>${list.map(t=>`<li>${t}</li>`).join('')}</ol></section>`;
 
 function jwalker(){
-  const p={...PROJECTS[0],short:'Crutches have barely changed in a century. J-Walker borrows from running blades so the load comes off your arms.',noSpec:1};
+  const p={...P('j-walker'),short:'Crutches have barely changed in a century. J-Walker borrows from running blades so the load comes off your arms.',noSpec:1};
   return projectShell(p,`
   <figure class="frame p-hero">${img('jw-hero','J-Walker standing on a cobblestone street','pos-r')}</figure>
 
@@ -596,10 +611,71 @@ const ICONS={
  snap:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="30" width="20" height="36" rx="3"/><rect x="33" y="30" width="20" height="36" rx="3"/><path d="M23 42h4M29 42h4M23 54h4M29 54h4"/></svg>',
  power:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M28 26v20"/><path d="M17 34a16 16 0 1 0 22 0"/></svg>',
  stems:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 24v48M22 24v48M34 24v48M46 24v48"/><path d="M5 38h10M17 58h10M29 32h10M41 50h10"/></svg>',
+ hide:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 48c7-11 15-17 24-17s17 6 24 17c-7 11-15 17-24 17S11 59 4 48z"/><circle cx="28" cy="48" r="7"/><path d="M8 72 48 24"/></svg>',
+ gauge:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="14" y="18" width="28" height="60" rx="5"/><path d="M22 30h6M22 40h6M22 50h6M22 60h6M22 70h6"/><path d="M36 46l-5 4 5 4"/></svg>',
+ road:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 84 24 14M38 84 32 14"/><path d="M28 76v-8M28 56v-8M28 36v-6"/></svg>',
  home:'<svg viewBox="0 0 56 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 46 28 24l22 22"/><path d="M12 40v44h32V40"/><path d="M28 54v18M19 63h18"/></svg>'};
 const pain=(icon,k,h,t)=>`<div class="pain"><span class="ico">${icon}</span><div><span class="mono">${k}</span><h3>${h}</h3><p>${t}</p></div></div>`;
+const strip=(label,list,note='')=>`<div class="strip"><span class="mono">${label}</span><div class="strip-row">${list.map(([n,c])=>`<figure>${img(n,c)}<figcaption>${c}</figcaption></figure>`).join('')}</div>${note?`<p class="strip-note">${note}</p>`:''}</div>`;
+const quote=(q,who)=>`<blockquote class="quote"><p>${q}</p><cite class="mono">${who}</cite></blockquote>`;
+function nitya(){
+  const p=P('nitya');
+  return projectShell(p,`
+  <figure class="frame p-hero">${img('nt-hero','Nitya on a kitchen shelf next to clay pots')}</figure>
+  <section class="block">${head('Problem','Stigma keeps the <span class="serif">inhaler hidden</span>')}
+    ${statRow([['47,000','asthma patients swallowed a live fish at one Hyderabad camp, believing it was a cure','1'],['42%','of the world\'s asthma deaths happen in India, with 13% of its cases','2'],['< 1 in 3','people with asthma in India use an inhaler','3']])}
+    <div class="pains three">
+      ${pain(ICONS.hide,'Stigma','Hidden, rationed, never started','In and around Ahmedabad the stigma isn\'t against the inhaler\'s shape. It\'s against the medicine.')}
+      ${pain(ICONS.gauge,'Counting','No way to tell what\'s left','The standard inhaler gives no signal. People shake it and guess.')}
+      ${pain(ICONS.road,'Access','Refills mean a trip to town','When the chemist is half an hour away, running out by surprise costs a day.')}
+    </div>
+    ${quote('&ldquo;If they see me with the pump, they\'ll say I\'m weak.&rdquo;','Bharatbhai, 46, cotton farmer near Bavla &middot; persona built from fieldwork in Ahmedabad and an interview with a pulmonologist at Zydus')}
+    <p class="turn"><span class="mono">So</span>How might an inhaler earn trust in rural homes, and always show how many doses are left?</p>
+  </section>
+  <section class="block">${head('Direction','Borrowed from <span class="serif">the kitchen shelf</span>')}
+    ${finds([['01','Wellness, not illness','It should look like something that keeps you well, not something that marks you as sick.'],['02','A familiar form','Pottery, dabbas, fluted planters and kulhads already sit in every home, so the device earns trust on sight.'],['03','Always know your doses','A built-in counter on a reusable body, so no one runs out by surprise.']])}
+  </section>
+  <section class="block">${head('Process','Every option, <span class="serif">by hand</span>')}
+    <figure class="frame sketch">${img('nt-sketch','Sketch ideation')}<figcaption><span class="mono">Sketch ideation</span></figcaption></figure>
+    ${strip('Main body &middot; 3 concepts',[['nt-body-1','Spouted pot'],['nt-body-2','Tube and mouthpiece'],['nt-body-3','Fluted tube, taken forward']])}
+    ${strip('Counter &middot; 7 concepts',[['nt-ctr-c1','Clip-on sleeve'],['nt-ctr-c2','Twist collar'],['nt-ctr-c3','Wrap-around dial'],['nt-ctr-c4','Pointer dial'],['nt-ctr-c5','Slide tab'],['nt-ctr-c6','Colour windows'],['nt-ctr-c7','Side module']],'Taken forward: a utensil-inspired fluted body, and a mechanical ratchet counter that fits inside it and needs no battery.')}
+  </section>
+  <section class="block">${head('Iteration','Seven prints <span class="serif">to get it right</span>')}
+    ${strip('Body &middot; P1 to P7',[['nt-p1','P1'],['nt-p2','P2'],['nt-p3','P3'],['nt-p4','P4'],['nt-p5','P5'],['nt-p6','P6'],['nt-p7','P7, final']],'Testing grip, rib depth, thread slot size (3.2, 3.7 and 4.2 mm) and cap fit.')}
+  </section>
+  <section class="block">${head('Mechanism','Always know <span class="serif">what\'s left</span>')}
+    <p class="say lead">Each press drives a pawl that clicks a ratchet one tooth. The ratchet turns a drum that steps the white marker along the scale.</p>
+    ${g(3,1.05,[['nt-ctr-v1','V1 &middot; first working ratchet, 30 mm tall, 8 mm thick'],['nt-ctr-v2','V2 &middot; scaled down to 21 mm to fit inside the body'],['nt-ctr-v3','V3 &middot; slimmed to 4.5 mm so it sits flush']],'drawings')}
+    ${g(2,1.6,[['nt-counter','Counter, flush in the body'],['nt-ctr-exploded','Counter, exploded']],'cover')}
+  </section>
+  <section class="block">${head('Engineering','Resolved <span class="serif">in CAD</span>')}
+    <div class="mat"><figure class="mat-img wide">${img('nt-exploded','Nitya exploded: cap, body, counter and canister')}</figure>
+    ${props([['3.7 mm thread slots','Picked from prints','Chosen after printing 3.2, 3.7 and 4.2 mm versions.'],['Shallow ribs','Easy to keep clean','Fluted like a planter, but shallow so dirt doesn\'t collect.'],['Snap-fit cap','Clips on','Snaps over the mouthpiece.'],['Counter housing','Sits flush','The ratchet counter drops into the body.']])}</div>
+    ${g(3,1.4,[['nt-slots','Thread slots'],['nt-ribs','Shallow ribs'],['nt-snap','Snap-fit cap']],'cover')}
+    <div class="split">
+      <p class="say">Moulded in matte PP. A wall-thickness pass took the body from walls of 2.7 to 4.7 mm, about 21 g, to mostly 1.8 mm, about 17 g, which makes it cheaper to mould.</p>
+      <figure class="frame drawings">${img('nt-dfm','Side-to-side section comparing wall thickness')}<figcaption><span class="mono">DFM pass &middot; wall thickness</span></figcaption></figure>
+    </div>
+    ${g(3,1.78,[['nt-front','Front &middot; 32 &times; 80 mm'],['nt-side','Side &middot; 76 &times; 80 mm'],['nt-top','Top &middot; 32 &times; 76 mm']],'cover')}
+  </section>
+  <section class="block">${head('In use','Shake, uncap, <span class="serif">inhale, check</span>')}
+    ${g(4,.75,[['nt-use-shake','01 &middot; Shake'],['nt-use-uncap','02 &middot; Uncap'],['nt-use-inhale','03 &middot; Inhale'],['nt-use-check','04 &middot; Check the count']],'cover')}
+  </section>
+  <section class="block">${head('Material','Why <span class="serif">terracotta</span>')}
+    ${finds([['Already at home','Clay reads as household','Matkas, kulhads and planters sit in every home, so clay reads as a household object, not a medical one.'],['Wellness, not illness','A warm earth tone','Instead of clinical white and blue. Nothing about it says sickness from across the room.'],['Made for every day','Matte moulded PP','Hides dust and fingerprints, and suits the shallow ribs. Counter markings are white for legibility.']])}
+    ${g(3,1.4,[['nt-kitchen-use','At home'],['nt-hip','Slung at the hip'],['nt-sling','Tying the sling']],'cover')}
+  </section>
+  <section class="block">${head('Packaging','A tin people <span class="serif">want to keep</span>')}
+    ${props([['Hindi first','Mother tongue leads','English carries the drug name and regulatory text.'],['Steps, not paragraphs','Six pictograms','Shows how to use it without needing to read much.'],['Check the counter','One whole panel','Teaches the habit of looking at the counter after every use.'],['Keep the tin','Swap only the canister','Patients keep the tin and the body, and refill from there.']])}
+    ${g(2,1.33,[['nt-tin-closed','The tin, closed'],['nt-tin-open','The tin, open']],'cover')}
+    ${fig('nt-wrap','Tin wrap, flat')}
+  </section>
+  ${sources(['Zee News. <a href="https://zeenews.india.com/health/fish-prasadam-in-hyderabad-what-is-it-thousands-take-live-fish-to-cure-asthma-2013487" target="_blank" rel="noopener">Fish prasadam in Hyderabad: thousands take live fish to cure asthma</a>.','Salvi et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9390302" target="_blank" rel="noopener">Is underuse of inhaled corticosteroids for asthma in India contributing to 42% of global asthma deaths?</a> Lung India, 2022. Citing GBD 2019.','Same study as 2: fewer than one third of people with asthma in India reported using inhalers.'])}
+  `,'j-walker');
+}
+
 function mednest(){
-  const p=PROJECTS[1];
+  const p=P('mednest');
   return projectShell(p,`
   <figure class="frame p-hero">${img('mn-hero','An older man pressing MedNest on his wall')}</figure>
   <section class="block">${head('Problem','Tracking isn\'t <span class="serif">the problem</span>')}
@@ -626,7 +702,7 @@ function mednest(){
 }
 
 function hexachop(){
-  const p=PROJECTS[2];
+  const p=P('hexachop');
   return projectShell(p,`
   <figure class="frame p-hero">${img('hx-hero','HexaChop on a kitchen counter','pos-hx')}</figure>
   <section class="block">${head('Problem','Same kitchen, <span class="serif">separate dinners</span>')}
@@ -650,7 +726,7 @@ function hexachop(){
 
 const SS_COLORS=[['black','Black','#1b1b1b'],['brickred','Brick red','#d75f5e'],['chocobrown','Choco brown','#5a3518'],['flaxyellow','Flax yellow','#d9ca76'],['galablue','Gala blue','#2e3a5e'],['lightstblue','Light steel blue','#a6bad2'],['maroon','Maroon','#5c1410'],['mossgreen','Moss green','#2f4d3c']];
 function sonic(){
-  const p={...PROJECTS[3],extraSpec:'<dt>Stage</dt><dd>Digital model</dd>'};
+  const p={...P('sonic-snap'),extraSpec:'<dt>Stage</dt><dd>Digital model</dd>'};
   return projectShell(p,`
   <figure class="frame p-hero swatch" id="swatch" style="--sw:${SS_COLORS[4][2]}">
     <div class="sw-top"><span class="mono">Music, reinvented.</span><span class="mono sw-name">${SS_COLORS[4][1]}</span></div>
@@ -673,7 +749,7 @@ function sonic(){
     ${g(2,1.25,[['ss-render-3','Two speakers, stacked vertically'],['ss-render-5','Two speakers, connected']])}
     ${g(3,1,[['ss-iso-galablue','Gala blue'],['ss-iso-white','White'],['ss-back-white','Back']],'trio')}
   </section>
-  ${ask}`,'j-walker');
+  ${ask}`,'nitya');
 }
 
 function playground(){
@@ -712,7 +788,7 @@ function about(){
   </div></div></section>`;
 }
 
-const ROUTES={home,work,'j-walker':jwalker,mednest,hexachop,'sonic-snap':sonic,'explorations':playground,about};
+const ROUTES={home,work,nitya,'j-walker':jwalker,mednest,hexachop,'sonic-snap':sonic,'explorations':playground,about};
 const app=document.getElementById('app');
 function route(){
   let h=(location.hash||'#home').slice(1);
