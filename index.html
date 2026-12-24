@@ -463,6 +463,26 @@ figure{margin:0}
 .fl::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:max(1px,.035em);background:var(--paper);opacity:.55;pointer-events:none}
 @keyframes flap{0%{transform:rotateX(-88deg);opacity:.35}100%{transform:none;opacity:1}}
 @media (max-width:700px){.p-hero img,.p-hero img.pos-hx{aspect-ratio:1.5}.lead{aspect-ratio:auto;height:72svh;min-height:420px}.lead-cap{bottom:56px;right:16px}.lead-dots{left:16px;right:auto;bottom:24px}}
+.hA ol{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;counter-reset:s}
+.hA li{display:grid;align-content:start;gap:8px;border-top:1px solid var(--ink);padding-top:14px}
+.hA figure{margin:0 0 8px;display:grid;gap:6px}
+.hA img{width:100%;aspect-ratio:.82;object-fit:cover;border-radius:3px;background:var(--paper-2)}
+.hA li:nth-child(3) img{object-fit:contain;padding:10px}
+.hA figcaption{font-size:10.5px;color:var(--ink-3)}
+.hA .n{color:var(--green)}
+.hA h3{font-family:var(--serif);font-style:var(--serif-style);color:var(--green);font-size:30px;letter-spacing:0}
+.hA p{margin:0;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
+.hB{position:relative;margin-top:28px;border-block:1px solid var(--rule);background:var(--paper-2)}
+.hB-say{position:relative;z-index:2;padding-top:44px}
+.hB-say p{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.03em;color:var(--ink);max-width:14ch}
+.hB-say .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green);letter-spacing:0}
+.hB-desk{position:relative;height:clamp(440px,46vw,660px);margin-top:24px}
+.hB-desk figure{position:absolute;margin:0;transform:rotate(var(--r));transition:transform .3s}
+.hB-desk figure:hover{transform:rotate(0) scale(1.06);z-index:3}
+.hB-desk img{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
+.hB-desk figcaption{font-size:10.5px;margin-top:6px;color:var(--ink-3);background:var(--paper-2);display:inline-block;padding:2px 6px}
+.hB-axis{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-around;border-top:1px dashed var(--rule);padding-top:8px;color:var(--green)}
+@media (max-width:800px){.hA ol{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory}.hA li{scroll-snap-align:start}.hB-desk{height:520px}.hB-desk figure{width:calc(var(--w,1)*1%)}}
 </style>
 </head>
 <body>
@@ -522,6 +542,28 @@ const esc=s=>s;
 /* ---------- views ---------- */
 const LAB='Explorations';
 const LEAD=[['mednest','mn-hero'],['nitya','nt-hero'],['j-walker','jw-hero']];
+
+/* ---------- hero options (preview only, not linked) ---------- */
+const STEPS=[['Notice','Start with a problem people have quietly learned to live with.','mn-mood-1','Reference board, MedNest'],
+ ['Watch','See how people actually use things, not how they say they do.','hx-test-3','Two people, one counter, HexaChop'],
+ ['Make','Learn with my hands. Paper, cardboard and prints before any render.','nt-body-1','Paper mockup, Nitya'],
+ ['Test','Put it in hands, watch what breaks, change one thing, repeat.','jw-proto-2','Walking test, J-Walker'],
+ ['Meet them','Land on something that feels obvious to the person using it.','nt-use-check','Final, Nitya']];
+function heroA(){return `<section class="view"><div class="hero wrap">
+  <div class="hero-top"><h1 class="wordmark" aria-label="Ishan Patel">ISHAN PATEL</h1>
+  <div class="statement"><p class="h">I design by meeting people <span class="serif">in the middle.</span></p></div></div>
+  <div class="hero-meta"><span class="mono">Option A &middot; steps with real images</span><span class="mono">Preview only</span></div></div>
+  <div class="hA wrap"><ol>${STEPS.map(([t,d,im,c],i)=>`<li><figure>${img(im,c)}<figcaption class="mono">${c}</figcaption></figure><span class="n mono">0${i+1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>
+  <div class="wrap"><p class="mono" style="margin:40px 0 120px">The carousel would sit below this.</p></div></section>`}
+const COLL=[['nt-sketch','Sketch',1,6,22,-4],['jw-sketch-1','Sketch',3,54,8,3],['nt-body-1','Paper mockup',21,34,11,-6],['nt-ctr-c5','Cardboard mockup',34,52,9,5],['jw-proto-4','Strip model',36,2,10,-3],['nt-p2','Print',48,50,11,4],['nt-p6','Print',51,2,10,-5],['hx-test-3','Testing with people',63,36,15,3],['c-mednest','Final',81,54,15,4],['c-nitya','Final',86,2,9,-2]];
+function heroB(){return `<section class="view"><div class="hero wrap">
+  <div class="hero-top"><h1 class="wordmark" aria-label="Ishan Patel">ISHAN PATEL</h1>
+  <div class="statement"><p class="h">I design things that make difficult situations <span class="serif">a little easier.</span></p></div></div>
+  <div class="hero-meta"><span class="mono">Option B &middot; statement and collage</span><span class="mono">Preview only</span></div></div>
+  <div class="hB"><div class="hB-say wrap"><p>Notice. Watch. Make. Test.<br><span class="serif">Until it meets people in the middle.</span></p></div>
+  <div class="hB-desk">${COLL.map(([im,c,x,y,w,r])=>`<figure style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg">${img(im,c)}<figcaption class="mono">${c}</figcaption></figure>`).join('')}
+  <div class="hB-axis mono"><span>Sketch</span><span>Mockup</span><span>Print</span><span>Test</span><span>Final</span></div></div></div>
+  <div class="wrap"><p class="mono" style="margin:40px 0 120px">The carousel would sit below this.</p></div></section>`}
 function home(){
   return `<section class="view">
   <div class="hero wrap">
@@ -812,7 +854,7 @@ function about(){
   </div></div></section>`;
 }
 
-const ROUTES={home,work,nitya,'j-walker':jwalker,mednest,hexachop,'explorations':playground,about};
+const ROUTES={home,'hero-a':heroA,'hero-b':heroB,work,nitya,'j-walker':jwalker,mednest,hexachop,'explorations':playground,about};
 const app=document.getElementById('app');
 function route(){
   let h=(location.hash||'#home').slice(1);
