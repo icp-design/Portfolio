@@ -371,7 +371,6 @@ figure{margin:0}
   .preview{padding-block:0 80px}
   .statement{padding:0;justify-self:start}
   .hero-top{grid-template-columns:1fr}
-  .p-hero img{aspect-ratio:1.15}
   .p-head{padding-bottom:28px;gap:24px}
   .mat-img img{max-height:300px}
   .pg-head{grid-template-columns:1fr}
@@ -441,6 +440,29 @@ figure{margin:0}
 .say.lead{margin-bottom:20px;max-width:60ch}
 .mat-img.wide img{max-height:none;width:100%}
 @media (max-width:900px){.strip-row{grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.strip-row figure{scroll-snap-align:start}.strip-row img{height:140px}}
+.p-hero{width:100vw;margin-inline:calc(50% - 50vw);border:0;border-radius:0;padding:0;background:none}
+.p-hero img{aspect-ratio:2.6;border-radius:0;display:block}
+.p-hero img.pos-hx{aspect-ratio:2.6;object-position:50% 70%}
+.lead{position:relative;width:100%;aspect-ratio:2.4;max-height:78svh;min-height:340px;overflow:hidden;background:var(--paper-2);margin:8px 0 72px}
+.lead-s{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;color:#fff;text-decoration:none}
+.lead-s.on{opacity:1;z-index:1}
+.lead-s img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}
+.lead-s.on img{transform:none}
+.lead-s::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(10,14,12,.55),transparent)}
+.lead-cap{position:absolute;z-index:2;left:max(16px,calc((100vw - 1240px)/2 + 24px));bottom:40px;display:grid;gap:6px;max-width:520px}
+.lead-cap .mono{color:#fff;opacity:.85}
+.lead-cap .t{font-family:var(--sans);font-weight:600;font-size:clamp(44px,6vw,92px);line-height:.9;letter-spacing:-.03em;color:#fff}
+.lead-cap .d{font-size:17px;line-height:1.35;color:#fff}
+.lead-dots{position:absolute;z-index:3;right:max(16px,calc((100vw - 1240px)/2 + 24px));bottom:44px;display:flex;gap:8px}
+.lead-dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.45);padding:0;cursor:pointer}
+.lead-dots button[aria-current]{background:#fff}
+.lead-dots button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.fl{display:inline-block;position:relative;perspective:300px;font-variant-numeric:tabular-nums}
+.fl i{display:inline-block;font-style:normal;transform-origin:50% 52%}
+.fl i.f{animation:flap .11s ease-out}
+.fl::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:max(1px,.035em);background:var(--paper);opacity:.55;pointer-events:none}
+@keyframes flap{0%{transform:rotateX(-88deg);opacity:.35}100%{transform:none;opacity:1}}
+@media (max-width:700px){.p-hero img,.p-hero img.pos-hx{aspect-ratio:1.5}.lead{aspect-ratio:auto;height:72svh;min-height:420px}.lead-cap{bottom:56px;right:16px}.lead-dots{left:16px;right:auto;bottom:24px}}
 </style>
 </head>
 <body>
@@ -485,20 +507,21 @@ figure{margin:0}
 <script>
 const A='assets/';
 const PROJECTS=[
+ {id:'mednest',name:'MedNest',cut:'c-mednest',thumb:'mn-hero',course:'Design Studio 4',term:'Spring 2026',cat:'Home health',short:'A wall-mounted medication hub that hides in plain sight.',blurb:'Most home health devices track. Few remind. A wall-mounted hub for vitals and medication that feels like part of your home, not a hospital.',line:'Hides in plain sight on the wall',lede:'A wall-mounted smart medical device that helps elderly users manage their daily medication independently, giving families peace of mind.'},
  {id:'nitya',name:'Nitya',cut:'c-nitya',thumb:'nt-reveal',course:'Design Studio 5',term:'Fall 2026',cat:'Medical device',short:'A dose-counting inhaler for rural India that reads as wellness, not illness.',blurb:'A reusable inhaler with a built-in dose counter, shaped like the earthenware on the kitchen shelf so it reads as wellness, not illness.',line:'Wellness, not illness',lede:'A dose-counting inhaler for rural India that reads as wellness, not illness.'},
  {id:'j-walker',name:'J-Walker',cut:'c-jwalker',thumb:'jw-door',course:'Design Studio 4',term:'Spring 2026',cat:'Mobility aid',short:'A crutch that uses your weight instead of fighting it.',blurb:'A crutch shaped like a running blade. The carbon fiber curve flexes with every step, so your arms just steer.',line:'Your own weight, used instead of fought',lede:'A crutch that turns the drop in your stride into the push for the next one, using your own weight instead of fighting it.'},
- {id:'mednest',name:'MedNest',cut:'c-mednest',thumb:'mn-hero',course:'Design Studio 4',term:'Spring 2026',cat:'Home health',short:'A wall-mounted medication hub that hides in plain sight.',blurb:'Most home health devices track. Few remind. A wall-mounted hub for vitals and medication that feels like part of your home, not a hospital.',line:'Hides in plain sight on the wall',lede:'A wall-mounted smart medical device that helps elderly users manage their daily medication independently, giving families peace of mind.'},
  {id:'hexachop',name:'HexaChop',cut:'c-hexachop',thumb:'hx-render',course:'Design Studio 3',term:'Fall 2025',cat:'Kitchen',short:'A shared chopping station for roommates.',blurb:'A modular cutting system. Two hexagonal boards fixed together, with a caddy that works around them, so two people can cook side by side.',line:'Most kitchen tools are solo tools',lede:'A shared chopping station that turns cooking into a way for roommates to unwind together.'},
- {id:'sonic-snap',name:'Sonic Snap',cut:'c-sonicsnap',thumb:'ss-render-5',course:'Process Drawing & Digital Presentation',term:'Fall 2024',cat:'Audio',short:'A speaker that snaps onto your friend\'s.',blurb:'Put two side by side and they snap together magnetically. Whichever one is on takes control, and each has its own stem controls.',line:'Snaps together, plays as one',lede:'A Bluetooth speaker that links magnetically with other units. The one that is on leads, the others play along.'},
 ];
 const EXTRA=[{id:'explorations',name:'Kickback',thumb:'kb-sit',cat:'Furniture',course:'Designing Chairs',term:'Fall 2025'},{id:'explorations',name:'Vitra Lighting',thumb:'vl-lucetta-2',cat:'Lighting',course:'Client project',term:'2025'}];
-const P=id=>PROJECTS.find(x=>x.id===id);
+const HIDDEN=[ {id:'sonic-snap',name:'Sonic Snap',cut:'c-sonicsnap',thumb:'ss-render-5',course:'Process Drawing & Digital Presentation',term:'Fall 2024',cat:'Audio',short:'A speaker that snaps onto your friend\'s.',blurb:'Put two side by side and they snap together magnetically. Whichever one is on takes control, and each has its own stem controls.',line:'Snaps together, plays as one',lede:'A Bluetooth speaker that links magnetically with other units. The one that is on leads, the others play along.'}];
+const P=id=>PROJECTS.find(x=>x.id===id)||HIDDEN.find(x=>x.id===id);
 const img=(n,alt='',cls='')=>`<img src="${A}${n}.webp" alt="${alt}" loading="lazy" decoding="async"${cls?` class="${cls}"`:''}>`;
 const fig=(n,cap)=>`<figure class="frame">${img(n,cap)}<figcaption><span class="mono">${cap}</span></figcaption></figure>`;
 const esc=s=>s;
 
 /* ---------- views ---------- */
 const LAB='Explorations';
+const LEAD=[['mednest','mn-hero'],['nitya','nt-hero'],['j-walker','jw-hero']];
 function home(){
   return `<section class="view">
   <div class="hero wrap">
@@ -506,13 +529,14 @@ function home(){
     <div class="statement"><p class="h">I design things that make difficult situations <span class="serif">a little easier.</span></p></div></div>
     <div class="hero-meta"><span class="mono">NYC <span class="js-time"></span></span><span class="mono">Industrial designer, Parsons 2027</span><span class="mono">AMD <span class="js-amd"></span></span></div>
   </div>
+  <div class="lead" id="lead" aria-label="Featured projects">${LEAD.map((k,i)=>{const p=P(k[0]);return `<a class="lead-s${i?'':' on'}" href="#${p.id}">${img(k[1],p.name,'')}<span class="lead-cap"><span class="mono">0${i+1} / 0${LEAD.length}</span><span class="t">${p.name}</span><span class="d">${p.short}</span></span></a>`}).join('')}<div class="lead-dots">${LEAD.map((k,i)=>`<button aria-label="Show ${P(k[0]).name}" data-i="${i}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>
   <div class="works wrap" id="selected">
     <div class="sec-head"><h2>Selected works</h2><a class="more" href="#work"><span class="mono" style="color:inherit">All work</span><span aria-hidden="true">&rarr;</span></a></div>
     <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected works">
       <div class="spec swap" id="spec"></div>
       <div class="track" id="track">${[0,1,2].flatMap(()=>PROJECTS).map((p,i)=>`<div class="slide" data-i="${i%PROJECTS.length}"><div class="in"><img src="${A}${p.cut}.webp" alt="${p.name} product render" draggable="false"></div></div>`).join('')}</div>
       <div class="facts swap" id="facts"></div>
-      <div class="dock"><button id="prev" aria-label="Previous project">&larr;</button><button id="next" aria-label="Next project">&rarr;</button><a id="open" href="#j-walker"><span class="lbl">View</span><span aria-hidden="true">&nearr;</span></a></div>
+      <div class="dock"><button id="prev" aria-label="Previous project">&larr;</button><button id="next" aria-label="Next project">&rarr;</button><a id="open" href="#mednest"><span class="lbl">View</span><span aria-hidden="true">&nearr;</span></a></div>
     </div>
   </div>
   <div style="height:100px"></div>
@@ -534,7 +558,7 @@ function specHTML(p){const v=SCRIBS[PROJECTS.indexOf(p)%SCRIBS.length];return `<
 function factsHTML(p){return `<div class="fact blurb"><p>${p.blurb}</p></div>`}
 
 function projectShell(p,inner,nextId){
-  const n=PROJECTS.find(x=>x.id===nextId);
+  const n=P(nextId);
   return `<article class="view">
   <div class="wrap">
     <div class="p-head">
@@ -598,7 +622,7 @@ function jwalker(){
 
 
   ${sources(['Maximo, Fong &amp; Lau. <a href="https://doi.org/10.1177/15691861241254862" target="_blank" rel="noopener">Stigma and the use of umbrellas, hiking poles and walking sticks to aid walking in Hong Kong</a>. Hong Kong Journal of Occupational Therapy, 2024.','Manocha et al. <a href="https://doi.org/10.1017/cjn.2023.94" target="_blank" rel="noopener">Peripheral nerve injuries related to walking aid use: a systematic review</a>. Canadian Journal of Neurological Sciences, 2023.','<a href="https://en.wikipedia.org/wiki/Crutch" target="_blank" rel="noopener">Crutch</a>, Wikipedia. Emile Schlick patent, 1917.'])}
-  `,'mednest');
+  `,'hexachop');
 }
 
 const ICONS={
@@ -698,7 +722,7 @@ function mednest(){
     ${fig('mn-scene','On the wall at home')}
   </section>
   ${sources(['World Health Organization. <a href="https://www.who.int/news/item/01-07-2003-failure-to-take-prescribed-medicine-for-chronic-diseases-is-a-massive-world-wide-problem" target="_blank" rel="noopener">Failure to take prescribed medicine for chronic diseases is a massive, world-wide problem</a>, 2003.','Anjana et al. <a href="https://researcher.manipal.edu/en/publications/metabolic-non-communicable-disease-health-report-of-india-the-icm/" target="_blank" rel="noopener">Metabolic non-communicable disease health report of India: the ICMR-INDIAB study</a>. Lancet Diabetes &amp; Endocrinology, 2023.','Economic Survey of India 2019-20, via <a href="https://www.deccanherald.com/amp/story/business%2Funion-budget%2Fthe-doctor-population-ratio-in-india-is-11456-against-who-recommendation-800034.html" target="_blank" rel="noopener">Deccan Herald</a>, 2020.'])}
-  `,'hexachop');
+  `,'nitya');
 }
 
 function hexachop(){
@@ -721,7 +745,7 @@ function hexachop(){
     ${fig('hx-render','Final render')}
   </section>
   ${sources(['Making Caring Common, Harvard Graduate School of Education. <a href="https://mcc.gse.harvard.edu/reports/loneliness-in-america" target="_blank" rel="noopener">Loneliness in America</a>, 2021.','The Hartman Group, via <a href="https://www.ausfoodnews.com.au/2012/11/13/nearly-half-of-all-us-consumers-eat-alone-new-research-finds.html" target="_blank" rel="noopener">Australian Food News</a>, 2012.','Pew Research Center. <a href="https://www.pewresearch.org/short-reads/2018/01/31/more-adults-now-share-their-living-space-driven-in-part-by-parents-living-with-their-adult-children/" target="_blank" rel="noopener">More adults now share their living space</a>, 2018.'])}
-  `,'sonic-snap');
+  `,'mednest');
 }
 
 const SS_COLORS=[['black','Black','#1b1b1b'],['brickred','Brick red','#d75f5e'],['chocobrown','Choco brown','#5a3518'],['flaxyellow','Flax yellow','#d9ca76'],['galablue','Gala blue','#2e3a5e'],['lightstblue','Light steel blue','#a6bad2'],['maroon','Maroon','#5c1410'],['mossgreen','Moss green','#2f4d3c']];
@@ -788,7 +812,7 @@ function about(){
   </div></div></section>`;
 }
 
-const ROUTES={home,work,nitya,'j-walker':jwalker,mednest,hexachop,'sonic-snap':sonic,'explorations':playground,about};
+const ROUTES={home,work,nitya,'j-walker':jwalker,mednest,hexachop,'explorations':playground,about};
 const app=document.getElementById('app');
 function route(){
   let h=(location.hash||'#home').slice(1);
@@ -805,7 +829,8 @@ function render(h){
   document.querySelectorAll('.js-lab').forEach(e=>e.textContent=LAB);
   if(h==='home')initStage();
   if(h==='explorations'){initCycle();initDrag();initFlip();}
-  if(h==='sonic-snap')initSwatch();
+  if(h==='home')initLead();
+  initFlips();
   const bs=document.querySelector('.bars');if(bs){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){bs.classList.add('in');io.disconnect()}},{threshold:.3});io.observe(bs)}
   tickTime();fit();
 }
@@ -957,7 +982,26 @@ function initPeek(){
 /* ---------- time + copy ---------- */
 function fit(){document.querySelectorAll('.foot-word').forEach(el=>{const par=el.parentElement,cs=getComputedStyle(par),w=par.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.fontSize='100px';const r=w/el.getBoundingClientRect().width;el.style.fontSize=(100*r*0.995)+'px'})}
 addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-function tickTime(){const f=z=>new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());const t=f('America/New_York'),a=f('Asia/Kolkata');document.querySelectorAll('.js-time').forEach(e=>e.textContent=t);document.querySelectorAll('.js-amd').forEach(e=>e.textContent=a)}
+
+/* ---------- landing hero: three lead projects, crossfade ---------- */
+function initLead(){const L=document.getElementById('lead');if(!L)return;const sl=[...L.querySelectorAll('.lead-s')],ds=[...L.querySelectorAll('.lead-dots button')];let i=0,t;
+  const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));ds.forEach((d,k)=>d.toggleAttribute('aria-current',k===i))};
+  const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),5200)};
+  ds.forEach((d,k)=>d.addEventListener('click',()=>{go(k);run()}));run();
+  new IntersectionObserver(e=>{if(!e[0].isIntersecting)clearInterval(t);else run()}).observe(L);}
+
+/* ---------- numbers flip in like a split-flap board ---------- */
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function flipNum(el,text){const t=text??el.dataset.final??el.textContent;el.dataset.final=t;el.setAttribute('aria-label',t);
+  const old=el._cells;el.innerHTML=[...t].map(c=>/\d/.test(c)?`<span class="fl" aria-hidden="true"><i>${c}</i></span>`:`<span aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+  if(RM())return;[...el.querySelectorAll('.fl i')].forEach((c,k)=>{const end=+c.textContent,steps=6+k*2+Math.floor(Math.random()*3);let v=(end-steps%10+10)%10,n=0;
+    const go=()=>{c.textContent=v;c.classList.remove('f');void c.offsetWidth;c.classList.add('f');if(n++<steps){v=(v+1)%10;setTimeout(go,60)}};go()})}
+function flipChanged(el,t){const was=el.dataset.final;if(was===t)return;el.dataset.final=t;el.setAttribute('aria-label',t);
+  if(!was||was.length!==t.length||RM()){el.textContent=t;return}
+  el.innerHTML=[...t].map((c,k)=>c!==was[k]&&/\d/.test(c)?`<span class="fl" aria-hidden="true"><i class="f">${c}</i></span>`:`<span aria-hidden="true">${c}</span>`).join('')}
+function initFlips(){const els=document.querySelectorAll('.stats b,.stat .n,.pg-count');if(!els.length)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);flipNum(e.target)}}),{threshold:.4});els.forEach(e=>io.observe(e))}
+function tickTime(){const f=z=>new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());const t=f('America/New_York'),a=f('Asia/Kolkata');document.querySelectorAll('.js-time').forEach(e=>flipChanged(e,t));document.querySelectorAll('.js-amd').forEach(e=>flipChanged(e,a))}
 setInterval(tickTime,15000);
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   const el=document.getElementById(b.dataset.copy),t=el.textContent;
