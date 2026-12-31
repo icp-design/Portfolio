@@ -453,7 +453,7 @@ figure{margin:0}
 .hB-say{position:relative;z-index:2;padding-top:44px}
 .hB-say p{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-.03em;color:var(--ink);max-width:22ch}
 .hB-say .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green);letter-spacing:0}
-.hB-desk{position:relative;height:clamp(520px,52vw,820px);margin:8px 2vw 0}
+.hB-desk{position:relative;height:clamp(440px,42vw,680px);margin:40px 2vw 32px;box-sizing:content-box}
 .hB-desk figure{position:absolute;margin:0;transform:rotate(var(--r));transition:transform .3s}
 .hB-desk figure:hover{transform:rotate(0) scale(1.06);z-index:9!important}
 .hB-desk img{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
@@ -528,7 +528,7 @@ function home(){
     <div class="statement"><p class="h">I design things that make difficult situations <span class="serif">a little easier.</span></p></div></div>
     <div class="hero-meta"><span class="mono">NYC <span class="js-time"></span></span><span class="mono">Industrial designer, Parsons 2027</span><span class="mono">AMD <span class="js-amd"></span></span></div>
   </div>
-  <div class="hB"><div class="hB-say wrap"><p>Noticing, watching, making, testing.<br><span class="serif">All at once, until it meets people in the middle.</span></p></div>
+  <div class="hB">
   <div class="hB-desk">${COLL.map(([im,c,x,y,w,r],i)=>`<figure style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;z-index:${(i*7)%5+1}">${img(im,c)}</figure>`).join('')}</div></div>
   <div class="works wrap" id="selected">
     <div class="sec-head"><h2>Selected works</h2><a class="more" href="#work"><span class="mono" style="color:inherit">All work</span><span aria-hidden="true">&rarr;</span></a></div>
