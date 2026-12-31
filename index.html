@@ -443,36 +443,13 @@ figure{margin:0}
 .p-hero{width:100vw;margin-inline:calc(50% - 50vw);border:0;border-radius:0;padding:0;background:none}
 .p-hero img{aspect-ratio:2.6;border-radius:0;display:block}
 .p-hero img.pos-hx{aspect-ratio:2.6;object-position:50% 70%}
-.lead{position:relative;width:100%;aspect-ratio:2.4;max-height:78svh;min-height:340px;overflow:hidden;background:var(--paper-2);margin:8px 0 72px}
-.lead-s{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;color:#fff;text-decoration:none}
-.lead-s.on{opacity:1;z-index:1}
-.lead-s img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease}
-.lead-s.on img{transform:none}
-.lead-s::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(10,14,12,.55),transparent)}
-.lead-cap{position:absolute;z-index:2;left:max(16px,calc((100vw - 1240px)/2 + 24px));bottom:40px;display:grid;gap:6px;max-width:520px}
-.lead-cap .mono{color:#fff;opacity:.85}
-.lead-cap .t{font-family:var(--sans);font-weight:600;font-size:clamp(44px,6vw,92px);line-height:.9;letter-spacing:-.03em;color:#fff}
-.lead-cap .d{font-size:17px;line-height:1.35;color:#fff}
-.lead-dots{position:absolute;z-index:3;right:max(16px,calc((100vw - 1240px)/2 + 24px));bottom:44px;display:flex;gap:8px}
-.lead-dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.45);padding:0;cursor:pointer}
-.lead-dots button[aria-current]{background:#fff}
-.lead-dots button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .fl{display:inline-block;position:relative;perspective:300px;font-variant-numeric:tabular-nums}
 .fl i{display:inline-block;font-style:normal;transform-origin:50% 52%}
 .fl i.f{animation:flap .11s ease-out}
 .fl::after{content:"";position:absolute;left:-.02em;right:-.02em;top:52%;height:max(1px,.035em);background:var(--paper);opacity:.55;pointer-events:none}
 @keyframes flap{0%{transform:rotateX(-88deg);opacity:.35}100%{transform:none;opacity:1}}
-@media (max-width:700px){.p-hero img,.p-hero img.pos-hx{aspect-ratio:1.5}.lead{aspect-ratio:auto;height:72svh;min-height:420px}.lead-cap{bottom:56px;right:16px}.lead-dots{left:16px;right:auto;bottom:24px}}
-.hA ol{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;counter-reset:s}
-.hA li{display:grid;align-content:start;gap:8px;border-top:1px solid var(--ink);padding-top:14px}
-.hA figure{margin:0 0 8px;display:grid;gap:6px}
-.hA img{width:100%;aspect-ratio:.82;object-fit:cover;border-radius:3px;background:var(--paper-2)}
-.hA li:nth-child(3) img{object-fit:contain;padding:10px}
-.hA figcaption{font-size:10.5px;color:var(--ink-3)}
-.hA .n{color:var(--green)}
-.hA h3{font-family:var(--serif);font-style:var(--serif-style);color:var(--green);font-size:30px;letter-spacing:0}
-.hA p{margin:0;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
-.hB{position:relative;margin-top:28px;border-block:1px solid var(--rule);background:var(--paper-2)}
+@media (max-width:700px){.p-hero img,.p-hero img.pos-hx{aspect-ratio:1.5}}
+.hB{position:relative;margin:28px 0 72px;border-block:1px solid var(--rule);background:var(--paper-2)}
 .hB-say{position:relative;z-index:2;padding-top:44px}
 .hB-say p{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.03em;color:var(--ink);max-width:14ch}
 .hB-say .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green);letter-spacing:0}
@@ -482,7 +459,7 @@ figure{margin:0}
 .hB-desk img{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
 .hB-desk figcaption{font-size:10.5px;margin-top:6px;color:var(--ink-3);background:var(--paper-2);display:inline-block;padding:2px 6px}
 .hB-axis{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-around;border-top:1px dashed var(--rule);padding-top:8px;color:var(--green)}
-@media (max-width:800px){.hA ol{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory}.hA li{scroll-snap-align:start}.hB-desk{height:520px}.hB-desk figure{width:calc(var(--w,1)*1%)}}
+@media (max-width:800px){.hB-desk{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:24px 16px 64px}.hB-desk figure{position:static;width:auto!important}.hB-desk img{max-height:150px;width:auto;max-width:100%;margin:auto}.hB-desk figure{display:grid;justify-items:center}.hB-axis{display:none}}
 </style>
 </head>
 <body>
@@ -541,29 +518,9 @@ const esc=s=>s;
 
 /* ---------- views ---------- */
 const LAB='Explorations';
-const LEAD=[['mednest','mn-hero'],['nitya','nt-hero'],['j-walker','jw-hero']];
 
-/* ---------- hero options (preview only, not linked) ---------- */
-const STEPS=[['Notice','Start with a problem people have quietly learned to live with.','mn-mood-1','Reference board, MedNest'],
- ['Watch','See how people actually use things, not how they say they do.','hx-test-3','Two people, one counter, HexaChop'],
- ['Make','Learn with my hands. Paper, cardboard and prints before any render.','nt-body-1','Paper mockup, Nitya'],
- ['Test','Put it in hands, watch what breaks, change one thing, repeat.','jw-proto-2','Walking test, J-Walker'],
- ['Meet them','Land on something that feels obvious to the person using it.','nt-use-check','Final, Nitya']];
-function heroA(){return `<section class="view"><div class="hero wrap">
-  <div class="hero-top"><h1 class="wordmark" aria-label="Ishan Patel">ISHAN PATEL</h1>
-  <div class="statement"><p class="h">I design by meeting people <span class="serif">in the middle.</span></p></div></div>
-  <div class="hero-meta"><span class="mono">Option A &middot; steps with real images</span><span class="mono">Preview only</span></div></div>
-  <div class="hA wrap"><ol>${STEPS.map(([t,d,im,c],i)=>`<li><figure>${img(im,c)}<figcaption class="mono">${c}</figcaption></figure><span class="n mono">0${i+1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>
-  <div class="wrap"><p class="mono" style="margin:40px 0 120px">The carousel would sit below this.</p></div></section>`}
+/* ---------- landing hero: process collage ---------- */
 const COLL=[['nt-sketch','Sketch',1,6,22,-4],['jw-sketch-1','Sketch',3,54,8,3],['nt-body-1','Paper mockup',21,34,11,-6],['nt-ctr-c5','Cardboard mockup',34,52,9,5],['jw-proto-4','Strip model',36,2,10,-3],['nt-p2','Print',48,50,11,4],['nt-p6','Print',51,2,10,-5],['hx-test-3','Testing with people',63,36,15,3],['c-mednest','Final',81,54,15,4],['c-nitya','Final',86,2,9,-2]];
-function heroB(){return `<section class="view"><div class="hero wrap">
-  <div class="hero-top"><h1 class="wordmark" aria-label="Ishan Patel">ISHAN PATEL</h1>
-  <div class="statement"><p class="h">I design things that make difficult situations <span class="serif">a little easier.</span></p></div></div>
-  <div class="hero-meta"><span class="mono">Option B &middot; statement and collage</span><span class="mono">Preview only</span></div></div>
-  <div class="hB"><div class="hB-say wrap"><p>Notice. Watch. Make. Test.<br><span class="serif">Until it meets people in the middle.</span></p></div>
-  <div class="hB-desk">${COLL.map(([im,c,x,y,w,r])=>`<figure style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg">${img(im,c)}<figcaption class="mono">${c}</figcaption></figure>`).join('')}
-  <div class="hB-axis mono"><span>Sketch</span><span>Mockup</span><span>Print</span><span>Test</span><span>Final</span></div></div></div>
-  <div class="wrap"><p class="mono" style="margin:40px 0 120px">The carousel would sit below this.</p></div></section>`}
 function home(){
   return `<section class="view">
   <div class="hero wrap">
@@ -571,7 +528,9 @@ function home(){
     <div class="statement"><p class="h">I design things that make difficult situations <span class="serif">a little easier.</span></p></div></div>
     <div class="hero-meta"><span class="mono">NYC <span class="js-time"></span></span><span class="mono">Industrial designer, Parsons 2027</span><span class="mono">AMD <span class="js-amd"></span></span></div>
   </div>
-  <div class="lead" id="lead" aria-label="Featured projects">${LEAD.map((k,i)=>{const p=P(k[0]);return `<a class="lead-s${i?'':' on'}" href="#${p.id}">${img(k[1],p.name,'')}<span class="lead-cap"><span class="mono">0${i+1} / 0${LEAD.length}</span><span class="t">${p.name}</span><span class="d">${p.short}</span></span></a>`}).join('')}<div class="lead-dots">${LEAD.map((k,i)=>`<button aria-label="Show ${P(k[0]).name}" data-i="${i}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>
+  <div class="hB"><div class="hB-say wrap"><p>Notice. Watch. Make. Test.<br><span class="serif">Until it meets people in the middle.</span></p></div>
+  <div class="hB-desk">${COLL.map(([im,c,x,y,w,r])=>`<figure style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg">${img(im,c)}<figcaption class="mono">${c}</figcaption></figure>`).join('')}
+  <div class="hB-axis mono"><span>Sketch</span><span>Mockup</span><span>Print</span><span>Test</span><span>Final</span></div></div></div>
   <div class="works wrap" id="selected">
     <div class="sec-head"><h2>Selected works</h2><a class="more" href="#work"><span class="mono" style="color:inherit">All work</span><span aria-hidden="true">&rarr;</span></a></div>
     <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected works">
@@ -854,7 +813,7 @@ function about(){
   </div></div></section>`;
 }
 
-const ROUTES={home,'hero-a':heroA,'hero-b':heroB,work,nitya,'j-walker':jwalker,mednest,hexachop,'explorations':playground,about};
+const ROUTES={home,work,nitya,'j-walker':jwalker,mednest,hexachop,'explorations':playground,about};
 const app=document.getElementById('app');
 function route(){
   let h=(location.hash||'#home').slice(1);
@@ -871,7 +830,6 @@ function render(h){
   document.querySelectorAll('.js-lab').forEach(e=>e.textContent=LAB);
   if(h==='home')initStage();
   if(h==='explorations'){initCycle();initDrag();initFlip();}
-  if(h==='home')initLead();
   initFlips();
   const bs=document.querySelector('.bars');if(bs){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){bs.classList.add('in');io.disconnect()}},{threshold:.3});io.observe(bs)}
   tickTime();fit();
@@ -1024,13 +982,6 @@ function initPeek(){
 /* ---------- time + copy ---------- */
 function fit(){document.querySelectorAll('.foot-word').forEach(el=>{const par=el.parentElement,cs=getComputedStyle(par),w=par.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.fontSize='100px';const r=w/el.getBoundingClientRect().width;el.style.fontSize=(100*r*0.995)+'px'})}
 addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-
-/* ---------- landing hero: three lead projects, crossfade ---------- */
-function initLead(){const L=document.getElementById('lead');if(!L)return;const sl=[...L.querySelectorAll('.lead-s')],ds=[...L.querySelectorAll('.lead-dots button')];let i=0,t;
-  const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===i));ds.forEach((d,k)=>d.toggleAttribute('aria-current',k===i))};
-  const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),5200)};
-  ds.forEach((d,k)=>d.addEventListener('click',()=>{go(k);run()}));run();
-  new IntersectionObserver(e=>{if(!e[0].isIntersecting)clearInterval(t);else run()}).observe(L);}
 
 /* ---------- numbers flip in like a split-flap board ---------- */
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
