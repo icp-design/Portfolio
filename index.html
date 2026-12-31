@@ -453,13 +453,13 @@ figure{margin:0}
 .hB-say{position:relative;z-index:2;padding-top:44px}
 .hB-say p{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(30px,4vw,58px);line-height:1;letter-spacing:-.03em;color:var(--ink);max-width:22ch}
 .hB-say .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green);letter-spacing:0}
-.hB-desk{position:relative;height:clamp(440px,42vw,680px);margin:40px 2vw 32px;box-sizing:content-box}
+.hB-desk{position:relative;aspect-ratio:100/38;margin:46px 2vw 26px}
 .hB-desk figure{position:absolute;margin:0;transform:rotate(var(--r));transition:transform .3s}
 .hB-desk figure:hover{transform:rotate(0) scale(1.06);z-index:9!important}
 .hB-desk img{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.12))}
 .hB-desk figcaption{font-size:10.5px;margin-top:6px;color:var(--ink-3);background:var(--paper-2);display:inline-block;padding:2px 6px}
 .hB-axis{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-around;border-top:1px dashed var(--rule);padding-top:8px;color:var(--green)}
-@media (max-width:800px){.hB-desk{height:auto;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:28px 12px 48px}.hB-desk figure{position:relative;left:auto!important;top:auto!important;width:auto!important;display:grid;justify-items:center;margin:-14px -6px}.hB-desk figure:nth-child(odd){transform:rotate(var(--r)) translateX(8px)}.hB-desk figure:nth-child(even){transform:rotate(var(--r)) translate(-8px,22px)}.hB-desk img{max-height:190px;width:auto;max-width:100%}.hB-desk figure:first-child{grid-column:1/-1}.hB-desk figure:first-child img{max-height:none;width:100%}}
+@media (max-width:800px){.hB-desk{height:auto;aspect-ratio:auto;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:28px 12px 48px}.hB-desk figure{position:relative;left:auto!important;top:auto!important;width:auto!important;display:grid;justify-items:center;margin:-14px -6px}.hB-desk figure:nth-child(odd){transform:rotate(var(--r)) translateX(8px)}.hB-desk figure:nth-child(even){transform:rotate(var(--r)) translate(-8px,22px)}.hB-desk img{max-height:190px;width:auto;max-width:100%}.hB-desk figure:first-child{grid-column:1/-1}.hB-desk figure:first-child img{max-height:none;width:100%}}
 </style>
 </head>
 <body>
