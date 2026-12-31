@@ -520,7 +520,7 @@ const esc=s=>s;
 const LAB='Explorations';
 
 /* ---------- landing hero: process collage ---------- */
-const COLL=[['nt-sketch-cut','Nitya sketch',0,6,30,-4],['hx-test-3','Testing HexaChop with two people',33,0,20,3],['jw-proto-4','J-Walker strip model',57,4,12,-6],['nt-ctr-c5','Cardboard counter mockup',71,0,11,5],['c-nitya','Nitya final',85,2,12,-3],['jw-sketch-1','J-Walker sketch',2,54,10,5],['nt-body-1','Nitya paper mockup',14,50,15,-5],['nt-p2','Nitya print',31,58,11,7],['c-mednest','MedNest final',44,44,25,-2],['nt-p6','Nitya print',72,54,10,-6],['jw-proto-6','J-Walker loop test',87,48,9,4]];
+const COLL=[['nt-sketch-cut','Nitya sketch',0,6,30,-4],['hx-test-3','Testing HexaChop with two people',33,0,20,3],['jw-proto-4','J-Walker strip model',57,4,12,-6],['nt-ctr-c5','Cardboard counter mockup',71,0,11,5],['c-nitya','Nitya final',85,2,12,-3],['jw-sketch-1','J-Walker sketch',2,54,10,5],['nt-body-1','Nitya paper mockup',14,50,15,-5],['nt-p2','Nitya print',31,58,11,7],['c-mednest','MedNest final',46,38,18,-2],['nt-p6','Nitya print',72,54,10,-6],['jw-proto-6','J-Walker loop test',87,48,9,4]];
 function home(){
   return `<section class="view">
   <div class="hero wrap">
@@ -719,6 +719,7 @@ function mednest(){
   <section class="block">${head('Made','Four jobs, <span class="serif">one wall</span>')}
     ${g(3,1.25,[['mn-loading','Loading compartment'],['mn-dispenser','Medicine dispenser'],['mn-oximeter','Oximeter']])}
     ${g(2,1.35,[['mn-cuff','Blood pressure cuff storage'],['mn-ui','Display and buttons']])}
+    ${g(2,1.5,[['mn-bp','Checking blood pressure'],['mn-pickup','Picking up a dose']])}
     ${fig('mn-scene','On the wall at home')}
   </section>
   ${sources(['World Health Organization. <a href="https://www.who.int/news/item/01-07-2003-failure-to-take-prescribed-medicine-for-chronic-diseases-is-a-massive-world-wide-problem" target="_blank" rel="noopener">Failure to take prescribed medicine for chronic diseases is a massive, world-wide problem</a>, 2003.','Anjana et al. <a href="https://researcher.manipal.edu/en/publications/metabolic-non-communicable-disease-health-report-of-india-the-icm/" target="_blank" rel="noopener">Metabolic non-communicable disease health report of India: the ICMR-INDIAB study</a>. Lancet Diabetes &amp; Endocrinology, 2023.','Economic Survey of India 2019-20, via <a href="https://www.deccanherald.com/amp/story/business%2Funion-budget%2Fthe-doctor-population-ratio-in-india-is-11456-against-who-recommendation-800034.html" target="_blank" rel="noopener">Deccan Herald</a>, 2020.'])}
